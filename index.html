@@ -24,10 +24,14 @@ input[type=search]{width:100%;padding:12px 14px;margin:6px 0 4px;border:1px soli
 .ser,.les{display:flex;gap:10px;align-items:center;margin:8px 0}
 .srow{flex:1;display:flex;gap:12px;align-items:center;text-align:start;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 6px #0000000a}
 .srow.on{background:var(--accentbg);border-color:var(--accent)}
-.cov{width:52px;height:52px;border-radius:12px;background:linear-gradient(145deg,var(--accent),var(--accent2));color:#f4e4b8;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.cov{width:52px;height:52px;border-radius:14px;box-shadow:inset 0 0 0 2px #b8933f55;background:linear-gradient(145deg,var(--accent),var(--accent2));color:#f4e4b8;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
 .tt{font-weight:600;font-size:15px;display:block}
 .mini{width:36px;height:36px;border-radius:50%;border:0;background:var(--accent);color:#fff;flex:none}
 .star{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:22px;color:var(--gold);flex:none}.star.on{background:var(--accentbg)}
+.med{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;gap:2px;font-weight:700;font-size:15px;color:var(--gold);background:var(--bg2);border:2px solid var(--gold);box-shadow:inset 0 0 0 3px var(--card)}
+.med.cur{background:var(--accent);color:#fff;border-color:var(--gold)}
+.med i{display:block;width:3px;height:14px;border-radius:2px;background:#f4e4b8;animation:eq 0.9s ease-in-out infinite}.med i:nth-child(2){animation-delay:.2s}.med i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
 .bigcov{width:210px;height:210px;margin:10px auto 14px;border-radius:26px;background:linear-gradient(145deg,var(--accent),var(--accent2));color:#f4e4b8;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;font-size:22px;font-weight:700;border:3px solid var(--gold)}
 .wave{height:54px;margin:8px 0;display:flex;align-items:center;gap:3px;justify-content:center}.wave i{display:block;width:5px;border-radius:3px;background:var(--accent);opacity:.55}
 .ctr{display:flex;justify-content:space-around;align-items:center;margin:10px 0}
@@ -65,7 +69,8 @@ const shOf=id=>SH.find(s=>s.id===id);
 let favs=store.get('favs2',[]),nightOn=store.get('night',false),q='',sq='',cur=null,playing=false,pos=0,dur=0,rep=false,widget=null;
 let route=location.hash.slice(1)||'';
 function trk(k){const r=byId[String(k)];if(!r)return null;const s=shOf(r.sh),se=s.series[r.si],t=se[1][r.ti];return{id:String(t[0]),title:t[1],min:t[2],sh:s,si:r.si,ti:r.ti,series:se[0],list:se[1]}}
-function row(k,sub){const t=trk(k);if(!t)return'';const on=favs.includes(t.id);return `<div class="les"><button class="srow ${cur&&cur.id===t.id?'on':''}" data-play="${t.id}"><span class="cov" style="width:40px;height:40px;font-size:15px">▶</span><span><span class="tt">${esc(t.title)}</span><span class="sub">${esc(sub||'')}${t.min?(sub?' · ':'')+fmt(t.min)+' د':''}</span></span></button><button class="star ${on?'on':''}" data-fav="${t.id}" aria-label="مفضلة">${on?'★':'☆'}</button></div>`}
+function row(k,sub){const t=trk(k);if(!t)return'';const on=favs.includes(t.id);return `<div class="les"><button class="srow ${cur&&cur.id===t.id?'on':''}" data-play="${t.id}"><span class="med ${cur&&cur.id===t.id?'cur':''}">${cur&&cur.id===t.id&&playing?'<i></i><i></i><i></i>':fmt(t.ti+1)}</span><span><span class="tt">${esc(t.title)}</span><span class="sub">${esc(sub||'')}${t.min?(sub?' · ':'')+fmt(t.min)+' د':''}</span></span></button><button class="star ${on?'on':''}" data-fav="${t.id}" aria-label="مفضلة">${on?'★':'☆'}</button></div>`}
+const STAR='<svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><rect x="9" y="9" width="30" height="30" rx="3" fill="none" stroke="#f4e4b8" stroke-width="2.2"/><rect x="9" y="9" width="30" height="30" rx="3" fill="none" stroke="#f4e4b8" stroke-width="2.2" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="4.2" fill="#f4e4b8"/></svg>';
 const mmss=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function render(){
  document.body.classList.toggle('night',nightOn);night.textContent=nightOn?'الوضع النهاري':'الوضع الليلي';
@@ -80,7 +85,7 @@ function render(){
   if(s.series.length){
    h+=`<input type="search" id="sq" placeholder="ابحث في السلاسل" value="${esc(sq)}">`;
    const nq=norm(sq.trim());
-   h+='<h2>السلاسل</h2>'+s.series.map((se,i)=>[se,i]).filter(([se])=>!nq||norm(se[0]).includes(nq)).map(([se,i])=>`<div class="ser"><button class="srow" data-go="s/${s.id}/${i}"><span class="cov">☰</span><span><span class="tt">${esc(se[0])}</span><span class="sub">${fmt(se[1].length)} درسًا</span></span></button></div>`).join('');
+   h+='<h2>السلاسل</h2>'+s.series.map((se,i)=>[se,i]).filter(([se])=>!nq||norm(se[0]).includes(nq)).map(([se,i])=>`<div class="ser"><button class="srow" data-go="s/${s.id}/${i}"><span class="cov">${STAR}</span><span><span class="tt">${esc(se[0])}</span><span class="sub">${fmt(se[1].length)} درسًا</span></span></button></div>`).join('');
   }else h+='<p class="note">لا نعرض صوتًا لهذا الشيخ بعد. المصادر الرسمية أدناه.</p>';
   h+='<h2>المصادر الرسمية</h2>'+s.src.map(e=>`<div class="ser"><a class="srow" href="${e[1]}" target="_blank" rel="noopener"><span class="tt">${esc(e[0])}</span></a></div>`).join('');
  }else if(p[0]==='p'){
