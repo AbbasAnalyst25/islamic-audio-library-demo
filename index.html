@@ -58,12 +58,13 @@ a{color:var(--accent)}.note{font-size:12.5px;color:var(--mute)}
 </main>
 <div id="pl"><iframe id="player" allow="autoplay" title="مشغل ساوند كلاود الرسمي"></iframe></div>
 <div id="bar" hidden><button id="now"></button><button class="mini" id="mtog">❚❚</button></div>
-<script src="data-yaqoub.js"></script>
+<script src="data-yaqoub.js"></script><script src="data-mukaddem.js"></script>
 <script src="https://w.soundcloud.com/player/api.js"></script>
 <script>
 const SH=[
  {id:'heweny',name:'الشيخ أبو إسحاق الحويني',ini:'ح',up:'Al Huwayni | الحويني',src:[['القناة الرسمية على يوتيوب','https://youtube.com/@alhuwayni'],['قناة تيليجرام الرسمية','https://t.me/Alheweny'],['موقع مؤسسة الحويني (قريبًا)','https://www.alhuwayni.com/']]},
- {id:'yaqoub',name:'الشيخ محمد حسين يعقوب',ini:'ي',up:'محمد حسين يعقوب',src:[['القناة الرسمية على ساوند كلاود','https://soundcloud.com/yaqob-audio'],['موقعه الرسمي','https://www.yaqob.com/']]}
+ {id:'yaqoub',name:'الشيخ محمد حسين يعقوب',ini:'ي',up:'محمد حسين يعقوب',src:[['القناة الرسمية على ساوند كلاود','https://soundcloud.com/yaqob-audio'],['موقعه الرسمي','https://www.yaqob.com/']]},
+ {id:'mukaddem',name:'الشيخ محمد إسماعيل المقدم',ini:'م',up:'almukaddem',src:[['القناة الرسمية على ساوند كلاود','https://soundcloud.com/almukaddem'],['موقعه الرسمي','https://almukaddem.com/ar'],['قناته الرسمية على يوتيوب','https://www.youtube.com/@almukaddem'],['قناته الرسمية على تيليجرام','https://t.me/almukaddem']]}
 ];
 const W=id=>'https://w.soundcloud.com/player/?url='+encodeURIComponent('https://api.soundcloud.com/tracks/'+id)+'&color=%231f6b55&auto_play=true&hide_related=true&show_comments=false&show_user=false&visual=false';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
